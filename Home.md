@@ -1,0 +1,35 @@
+![](http://yuml.me/7aea719e)
+yuml code:
+`// Game classes diagram
+[<<ApplicationListener>>]^-.-[Main]
+[GameConstants|||holds general game constants]
+[Main|||main game loop is here]->[AssetsManager|||resources management]
+[Main]->[WorldController|||game logic is here; facade for other classes]
+[Main]->[WorldRender|||rendering game world]
+[Main]->[AIController]
+[WorldRender]->[WorldController]
+[WorldController]<->[AssetsManager]
+[WorldController]->[<<Stage>>]
+[WorldController]<->[AIController||AI logic is here]
+[WorldController]->[<<ProductPlayableActor>>]
+[WorldController]->[<<CreatorPlayableActor>>]
+[WorldController]->[<<ProductAIActor>>]
+[WorldController]->[<<CreatorAIActor>>]
+//Factory for units
+[<<ProductAIActor>>]^-[AIActor1]
+[<<ProductAIActor>>]^-[AIActor2]
+[<<ProductPlayableActor>>]^-[PlayableActor1|||Controllable units]
+[<<ProductPlayableActor>>]^-[PlayableActor2|||Controllable units]
+[CreatorPlayableActor1]-.->[PlayableActor1]
+[CreatorPlayableActor2]-.->[PlayableActor2]
+[<<CreatorPlayableActor>>]^-[CreatorPlayableActor1]
+[<<CreatorPlayableActor>>]^-[CreatorPlayableActor2]
+[CreatorAIActor1]-.->[AIActor1]
+[CreatorAIActor2]-.->[AIActor2]
+[<<CreatorAIActor>>]^-[CreatorAIActor1]
+[<<CreatorAIActor>>]^-[CreatorAIActor2]
+// Game screens
+[<<Stage>>]^-.-[GameStage|||Main game screen]
+[<<Stage>>]^-.-[GamePauseStage|||Pause screen]
+[<<Stage>>]^-.-[GameOwerStage|||Game over screen]
+[<<Stage>>]^-.-[GameHelpStage|||Game help screen]`
