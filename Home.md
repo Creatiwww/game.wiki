@@ -1,5 +1,5 @@
 ![](http://yuml.me/7aea719e)
-yuml code:
+yuml code: http://yuml.me/edit/7aea719e
 `// Game classes diagram
 [<<ApplicationListener>>]^-.-[Main]
 [GameConstants|||holds general game constants]
