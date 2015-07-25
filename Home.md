@@ -1,6 +1,6 @@
-![](http://yuml.me/7aea719e)
-yuml code: http://yuml.me/edit/7aea719e
-`// Game classes diagram
+![](http://yuml.mea75dca11.jpg)
+yuml code: http://yuml.me/a75dca11
+`%2F%2F Game classes diagram
 [<<ApplicationListener>>]^-.-[Main]
 [GameConstants|||holds general game constants]
 [Main|||main game loop is here]->[AssetsManager|||resources management]
@@ -15,7 +15,7 @@ yuml code: http://yuml.me/edit/7aea719e
 [WorldController]->[<<CreatorPlayableActor>>]
 [WorldController]->[<<ProductAIActor>>]
 [WorldController]->[<<CreatorAIActor>>]
-//Factory for units
+%2F%2FFactory for units
 [<<ProductAIActor>>]^-[AIActor1]
 [<<ProductAIActor>>]^-[AIActor2]
 [<<ProductPlayableActor>>]^-[PlayableActor1|||Controllable units]
@@ -28,7 +28,7 @@ yuml code: http://yuml.me/edit/7aea719e
 [CreatorAIActor2]-.->[AIActor2]
 [<<CreatorAIActor>>]^-[CreatorAIActor1]
 [<<CreatorAIActor>>]^-[CreatorAIActor2]
-// Game screens
+%2F%2F Game screens
 [<<Stage>>]^-.-[GameStage|||Main game screen]
 [<<Stage>>]^-.-[GamePauseStage|||Pause screen]
 [<<Stage>>]^-.-[GameOwerStage|||Game over screen]
