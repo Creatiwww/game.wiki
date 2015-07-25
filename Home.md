@@ -1,4 +1,4 @@
-![](http://yuml.mea75dca11.jpg)
+![](http://yuml.me/7aea719e)
 yuml code: http://yuml.me/a75dca11
 `%2F%2F Game classes diagram
 [<<ApplicationListener>>]^-.-[Main]
