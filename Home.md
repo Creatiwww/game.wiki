@@ -1,38 +1,41 @@
-yuml code: http://yuml.me/edit/a4092567
-
+yuml code: http://yuml.me/edit/740b4c8e
+`
 %2F%2F Game classes diagram
  
 %2F%2F Class description 
 %2F%2F user classes
 [Main| -worldController; -assetsManager; -paused | +create(); +render(); +resize(); +pause(); +resume(); +dispose() | game loop]
-[WorldController| -batch; -actualScreen; -actorsController; -aiController;  -screenController | +getActualScreen(); +getActorsController(); +getBatch() | facade for other controllers]
+[WorldController| -batch; -actorsController; -aiController;  -screenController | +getActorsController(); +getBatch(); getScreen() | facade for other controllers]
 [ActorsController| -creatorPlayableActor1;-creatorPlayableActor2 ...; -myActorsArray | +getActors(); +spawnActor()| spawn and control Units] 
-[MyScreen|-batch; -actorsController; -gameStage|+render(); +resize(); +pause(); +resume(); +dispose(); +hide; +show|add actor to stage in loop, call for game stage draw; ]
+[MyScreen|-batch;-actorsController;-gameStage|+resize();+pause();+resume();+dispose();+hide();+show()|add actor to stage in loop]
 [GameConstants|+VIEWPORT_WIDTH;+VIEWPORT_HEIGHT||holds general game constants]
 [AssetsManager|-worldController||resources management] 
 [AIController|-worldController||AI logic is here]
-[ScreenController|||]
+[ScreenController|-gameScreen;-WorldController|+getScreen()|]
 [PlayableActor1|||Controllable units]
 [PlayableActor2|||Controllable units]
 [GameStage|||]
+[GameScreen|-gameStage|+render();|]
 
 %2F%2F framework classes
 [SpriteBatch{bg:green}]
 [Game{bg:green}]
 [Screen{bg:green}]
 [StretchViewport{bg:green}]
+[Stage{bg:green}]
+
 
 %2F%2F Relationships between classes  
 [Game]^-[Main]
 [Main]->[AssetsManager] 
 [Main]->[WorldController]
+
 %2F%2FWorld controller facade
 [WorldController]<->[AssetsManager]
 [WorldController]<->[AIController]
 [WorldController]->[ActorsController]
-[WorldController]->[GameScreen]
 [WorldController]->[SpriteBatch]
-[WorldController]->[ScreenController]
+[WorldController]<->[ScreenController]
 [ActorsController]->[<<ProductPlayableActor>>] 
 [ActorsController]->[<<CreatorPlayableActor>>]
 [ActorsController]->[<<ProductAIActor>>] 
@@ -54,8 +57,11 @@ yuml code: http://yuml.me/edit/a4092567
 
 %2F%2F Game stages and screens
 [Screen]^-[MyScreen]
-[MyScreen]->[WorldController]
-[MyScreen]->[GameStage]
-[MyScreen]->[StretchViewport]
+[ScreenController]->[MyScreen]
+[MyScreen]-^[StretchViewport]
 [MyScreen]->[ActorsController]
+[MyScreen]->[WorldController]
 [GameScreen]-^[MyScreen]
+[GameScreen]->[GameStage]
+[GameStage]-^[Stage]
+`
